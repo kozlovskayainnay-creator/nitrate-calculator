@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Калькулятор безопасной дозы нитратов</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #eef5f0;
+    text-align: center;
+    padding: 30px;
+  }
+  .box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    display: inline-block;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  input {
+    padding: 8px;
+    margin: 10px;
+    width: 120px;
+  }
+  button {
+    padding: 10px 15px;
+    background: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #1b5e20;
+  }
+  #result {
+    margin-top: 15px;
+    font-size: 18px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Калькулятор безопасной дозы нитратов</h2>
+
+  <p>Масса тела (кг):</p>
+  <input id="weight" type="number" placeholder="например, 70">
+
+  <p>Содержание нитратов в продукте (мг/кг):</p>
+  <input id="nitrate" type="number" placeholder="например, 2500">
+
+  <br><br>
+  <button onclick="calculate()">Рассчитать</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+function calculate() {
+  let weight = parseFloat(document.getElementById('weight').value);
+  let nitrate = parseFloat(document.getElementById('nitrate').value);
+
+  if (isNaN(weight) || isNaN(nitrate) || nitrate <= 0) {
+    document.getElementById('result').innerText = "Введите корректные значения";
+    return;
+  }
+
+  // ДСД = 3.7 мг/кг массы тела
+  let safeDose = 3.7 * weight;
+
+  // перевод в граммы продукта
+  let maxProductKg = safeDose / nitrate;
+  let maxProductGr = maxProductKg * 1000;
+
+  document.getElementById('result').innerHTML =
+    "Максимально допустимое количество продукта:<br>" +
+    maxProductGr.toFixed(1) + " г в сутки";
+}
+</script>
+
+</body>
+</html>
